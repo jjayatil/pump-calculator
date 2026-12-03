@@ -1,6 +1,9 @@
+import math
+
 def reynolds(density, velocity, diameter, viscosity):
     re = (density * velocity * diameter) / viscosity
     return re
+
 
 def flow_regime(re):
     if re < 2300:
@@ -9,3 +12,15 @@ def flow_regime(re):
         return "transitional"
     else:
         return "turbulent"
+
+
+def friction_factor(re, roughness, diameter):
+    if flow_regime(re) == "laminar":
+        f = 64/re
+    else:
+        relative_roughness = roughness / diameter
+        roughness_term = relative_roughness / 3.7
+        reynolds_term = 5.74 / re**0.9
+        log_term = math.log10(roughness_term + reynolds_term)
+        f = 0.25 / log_term**2
+    return f              
