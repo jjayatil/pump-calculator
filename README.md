@@ -5,8 +5,12 @@ This Python tool takes the details of the fluid (density, viscosity), the pipe d
 I used FluidFlow during a summer project engineer placement at British Sugar to model system pressure losses to help identify potential process constraints. I have decided to build my own so I can fully understand the calculations behind FluidFlow's outputs and also to challenge my coding skills.
 
 ## Planned features
-- Reynolds number and flow regime (laminar or turbulent)
-- Friction factor
-- Pressure drop (Darcy-Weisbach)
+- Reynolds number and flow regime (laminar or turbulent) ✅
+- Friction factor ✅
+- Pressure drop (Darcy-Weisbach) ✅
 - Pump head and power needed
-- System curve vs pump curve 
+- System curve vs pump curve
+
+## To do
+- Allow 0 for roughness (a perfectly smooth pipe has zero roughness); the input check currently rejects it
+
