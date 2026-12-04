@@ -23,4 +23,11 @@ def friction_factor(re, roughness, diameter):
         reynolds_term = 5.74 / re**0.9
         log_term = math.log10(roughness_term + reynolds_term)
         f = 0.25 / log_term**2
-    return f              
+    return f   
+
+
+def pressure_drop(length, diameter, f, velocity, density):
+    length_diameter_ratio = length / diameter
+    dynamic_pressure = density * velocity**2 / 2
+    delta_p = f * length_diameter_ratio * dynamic_pressure
+    return delta_p
