@@ -7,7 +7,10 @@ def get_number(question):
     while True:
         try:
             number = float(input(question))
-            return number
+            if number <= 0:
+                print("Input must be greater than 0")
+            else:
+                return number
         except ValueError:
             print("Please enter a valid number")
         
